@@ -795,14 +795,14 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
             return (TAPPING_TERM + 50);
 
         /** The thumb key with Space as tap*/
-        // Set a shorter tapping term for SPC to avoid accidental SPC taps when typing fast.
-        // FIXME: I think by adding thumb keys to PERSMIISIVE_HOLD or HOLD_ON_OTHER_KEY_PRESS, we would not need to lowe tapping term to prefer hold over tap.
+        // Set a shorter tapping term for SPC to avoid accidental ENT taps when typing fast or accidentally resting finger on the key.
+        // NOTE: [ME] By adding thumb keys to PERSMIISIVE_HOLD or HOLD_ON_OTHER_KEY_PRESS, there is less need to lowe tap_term to avoid accidental tap.
+        // However, it's still good practice as it reinforces the habit of more intentional tap press--as a lower tap_term calls for faster tap-and-release of the key.
         case LT_NAV:
             return TAPPING_TERM - 10;
 
         /** The thumb key with Enter as tap*/
-        // Set a shorter tapping term for ENT to avoid accidental ENT taps when typing fast.
-        // FIXME: I think by adding thumb keys to PERSMIISIVE_HOLD or HOLD_ON_OTHER_KEY_PRESS, we would not need to lowe tapping term to prefer hold over tap.
+        // Set a shorter tapping term for ENT to avoid accidental ENT taps when typing fast or accidentally resting finger on the key.
         case LT_SYM:
             return TAPPING_TERM - 25;
 
