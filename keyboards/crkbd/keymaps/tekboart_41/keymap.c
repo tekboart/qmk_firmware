@@ -785,12 +785,6 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         // As we use these layers for numbers, symbols, navigation, etc., it's better to make taps more deliberate by setting a smaller tapping term.
         // Moreover, Tap keys such as ENT, ESC or SPACE are dangerous to accidentally trigger when typing fast, hence a smaller tapping term.
 
-        /** no tap Thumb Keys */
-        /** These keys have no tap key assigned, hence they need a much shorter tapping term (i.e., held preferred). */
-        case MO_CSR:
-        case MO_MSE:
-            return TAPPING_TERM - 100;
-
         /** General thumb keys */
         /** These keys are mostly used for tapping, as their layer is not used while typing fast, hence a longer tapping term (i.e., tap preferred) */
         // FIXME: I think by adding thumb keys to PERSMIISIVE_HOLD or HOLD_ON_OTHER_KEY_PRESS, we would not need to lowe tapping term to prefer hold over tap.
