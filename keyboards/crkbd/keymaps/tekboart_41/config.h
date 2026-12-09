@@ -27,8 +27,8 @@
 // ------------------------------------------------------------------------
 // General Tap-Hold Configs
 // ------------------------------------------------------------------------
-/** #define PERMISSIVE_HOLD                  // (~ZMK's balanced) Triggers hold if you tap another key while holding it. Bad for Legato typing style, but CHORDAL_HOLD can reduce its impact. */
-/** #define HOLD_ON_OTHER_KEY                // (~ZMK's hold-preferred) Compared to the "permissive hold" mode, this mode selects the hold action in more cases. */
+#define PERMISSIVE_HOLD                  // (~ZMK's balanced) Triggers hold if you tap another key while holding it. Bad for Legato typing style, but CHORDAL_HOLD can reduce its impact.
+#define HOLD_ON_OTHER_KEY                // (~ZMK's hold-preferred) Compared to the "permissive hold" mode, this mode selects the hold action in more cases.
 /** #define SPECULATIVE_HOLD                 // Bad for accidental modifier activation */
 // #define IGNORE_MOD_TAP_INTERRUPT             // For rolling on mod-tap keys. It's now the default behavior, hence can comment this.
 #define TAPPING_TERM_PER_KEY                 // Allow different tapping terms for different keys, using get_tapping_term in keymap.c
