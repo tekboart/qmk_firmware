@@ -826,7 +826,7 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 }
 
 // ######################################################
-// Customizing the flow tap
+// Customizing the Flow Tap behavior
 // ######################################################
 
 // ------------------------------------------------------
@@ -907,7 +907,7 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record,
         }
     }
 
-    // by returning zero/0, we disable FLOW_TAP_TERM for all other keys.
+    // by returning zero/0, we disable FLOW_TAP_TERM for all other keys (i.e., non-flow-tap keys).
     return 0;  // Disable Flow Tap.
 }
 
