@@ -826,79 +826,89 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 }
 
 // ######################################################
-// Cutomizing the flow tap
+// Customizing the flow tap
 // ######################################################
 
+// ------------------------------------------------------
 // Define which keys are considered flow-tap keys.
-bool is_flow_tap_key(uint16_t keycode) {
+// ------------------------------------------------------
+// NOTE: If you define both is_flow_tap_key() and get_flow_tap_term(), then the latter takes precedence.
+// NOTE: All the MT and LT keys which have an alphanum key as their tap are enabled by default, including HRM keys, hence no need to override.
 
-    // Disable Flow Tap on hotkeys (i.e., when Control or Alt is pressed), to avoid accidental taps when typing fast.
-    if ((get_mods() & (MOD_MASK_CG | MOD_BIT_LALT)) != 0) {
-        return false;
-    }
+// bool is_flow_tap_key(uint16_t keycode) {
 
-    // switch (get_tap_keycode(keycode)) {
-    switch (keycode) {
+//     // Disable Flow Tap on hotkeys (i.e., when Control or Alt is pressed), to avoid accidental taps when typing fast.
+//     if ((get_mods() & (MOD_MASK_CG | MOD_BIT_LALT)) != 0) {
+//         return false;
+//     }
 
-        // Enable Flow Tap for Home Row Mod (HRM) keys, i.e., MT
-        case HRW_LP :
-        case HRW_LR :
-        case HRW_LM :
-        case HRW_LI :
-        case HRW_LME:
-        case HRW_RME:
-        case HRW_RI :
-        case HRW_RM :
-        case HRW_RR :
-        case HRW_RP :
-            return true;
+//     // switch (get_tap_keycode(keycode)) {  // Filter by the tap key, as the MT/LT keycode might be changed in the future.
+//     switch (keycode) {  // Filter by the MT/LT keycode, as the tap keycode might be changed in the future.
 
-        default:
-            // The Flow Tap is disabled by default for all other keys.
-            return false;
-    }
+//         // Enable Flow Tap for Home Row Mod (HRM) keys, i.e., MT
+//         case HRW_LP :
+//         case HRW_LR :
+//         case HRW_LM :
+//         case HRW_LI :
+//         case HRW_LME:
+//         case HRW_RME:
+//         case HRW_RI :
+//         case HRW_RM :
+//         case HRW_RR :
+//         case HRW_RP :
+//             return true;
 
-}
+//         default:
+//             // The Flow Tap is disabled by default for all other keys.
+//             return false;
+//     }
 
+// }
+
+// ------------------------------------------------------
 // Set diff FLOW_TAP_TERM for different keys, to avoid accidental taps when typing fast.
-uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record,
+// ------------------------------------------------------
+// NOTE: If you define both is_flow_tap_key() and get_flow_tap_term(), then the latter takes precedence.
+
+uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record,
                            uint16_t prev_keycode) {
-    switch (keycode) {
-    // by returning zero/0, we disable FLOW_TAP_TERM for the specified keys, However it's recommended to use `is_flow_tap_key()` to disable Flow Tap.
-    // NOTE: Be sure not to include the keys that were not enabled in `is_flow_tap_key()` to avoid conflicts.
+    if (is_flow_tap_key(keycode) && is_flow_tap_key(prev_keycode)) {
+        switch (keycode) {
+            // NOTE: Be sure not to include the keys that were not enabled in `is_flow_tap_key()` to avoid conflicts.
+            // by `return 0`, we can disable FLOW_TAP_TERM for any specified keys, However it's recommended to use `is_flow_tap_key()` to disable Flow Tap.
 
-        // ------------------------------------------------------
-        // Home Row Mod (HRM) keys, i.e., MT
-        // ------------------------------------------------------
-        // Index Finger HRMs
-        case HRW_LI:
-        case HRW_RI:
-            return HRM_TAPPING_TERM;
-        // MEH HRMs (using Index Finger but slower to reach)
-        case HRW_LME:
-        case HRW_RME:
-            return HRM_TAPPING_TERM + 20;
-        // Middle Finger HRMs
-        case HRW_LM:
-        case HRW_RM:
-            return HRM_TAPPING_TERM + 30;
-        // Ring Finger HRMs
-        case HRW_LR:
-        case HRW_RR:
-            return HRM_TAPPING_TERM + 40;
-        // Pinky Finger HRMs
-        case HRW_LP:
-        case HRW_RP:
-            return HRM_TAPPING_TERM + 50;
+            // ------------------------------------------------------
+            // Home Row Mod (HRM) keys, i.e., MT
+            // ------------------------------------------------------
+            // Index Finger HRMs
+            case HRW_LI:
+            case HRW_RI:
+                return INDEX_FLOW_DECAY;
+            // MEH HRMs (using Index Finger but slower to reach)
+            case HRW_LME:
+            case HRW_RME:
+                return MEH_FLOW_DECAY;
+            // Middle Finger HRMs
+            case HRW_LM:
+            case HRW_RM:
+                return MIDDY_FLOW_DECAY;
+            // Ring Finger HRMs
+            case HRW_LR:
+            case HRW_RR:
+                return RINGY_FLOW_DECAY;
+            // Pinky Finger HRMs
+            case HRW_LP:
+            case HRW_RP:
+                return PINKY_FLOW_DECAY;
 
-        default:
             // The default behavior is to use FLOW_TAP_TERM iff both the current and previous keycodes are flow-tap keys.
-            // FIXME: Not sure whther `return 0`, without any conditions would be a better choice.
-            // As the prev_keycode might not be a HRM (hence not a flow-tap key), but we care about the tap-hold behavior of the current keycode might be a HRM (hence a flow-tap key).
-            return is_flow_tap_key(keycode) && is_flow_tap_key(prev_keycode)
-                    ? FLOW_TAP_TERM
-                    : 0;
+            default:
+              return FLOW_TAP_TERM;  // Longer timeout otherwise.
+        }
     }
+
+    // by returning zero/0, we disable FLOW_TAP_TERM for all other keys.
+    return 0;  // Disable Flow Tap.
 }
 
 // ######################################################
