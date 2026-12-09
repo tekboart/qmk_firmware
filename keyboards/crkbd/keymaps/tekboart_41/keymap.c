@@ -912,6 +912,42 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record,
 }
 
 // ######################################################
+// Customizing the Quick Tap behavior
+// ######################################################
+// WARN: QUICK_TAP_TERM timing will also impact anything that uses tapping toggles (Such as the TT layer keycode, and the One Shot Tap Toggle).
+
+uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        // ------------------------------------------------------
+        // Home Row Mod (HRM) keys, i.e., MT
+        // ------------------------------------------------------
+        // Index Finger HRMs
+        case HRW_LI:
+        case HRW_RI:
+            return INDEX_REPEAT_DECAY;
+        // MEH HRMs (using Index Finger but slower to reach)
+        case HRW_LME:
+        case HRW_RME:
+            return MEH_REPEAT_DECAY;
+        // Middle Finger HRMs
+        case HRW_LM:
+        case HRW_RM:
+            return MIDDY_REPEAT_DECAY;
+        // Ring Finger HRMs
+        case HRW_LR:
+        case HRW_RR:
+            return RINGY_REPEAT_DECAY;
+        // Pinky Finger HRMs
+        case HRW_LP:
+        case HRW_RP:
+            return PINKY_REPEAT_DECAY;
+
+        default:
+            return QUICK_TAP_TERM;
+    }
+}
+
+// ######################################################
 // Customizing PERMISSIVE_HOLD behavior (~ZMK's "balanaced" flavor)
 // ######################################################
 bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {

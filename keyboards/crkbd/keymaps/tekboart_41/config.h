@@ -18,6 +18,7 @@
 #define TAPPING_TERM   150                   // The duration, after which, a key is considered held. Default: 200 (ms)
 #define TAPPING_TERM_PER_KEY                 // Allow different tapping terms for different keys, using get_tapping_term in keymap.c
 #define QUICK_TAP_TERM (TAPPING_TERM - 50)   // Time for "press then hold", for auto-repeat, effecting TT() as well. Default: = TAPPING_TERM
+#define QUICK_TAP_TERM_PER_KEY               // Allow different quick-tap terms for different keys, using get_quick_tap_term in keymap.c
 #define FLOW_TAP_TERM  (TAPPING_TERM - 25)   // Disables holds when typing quickly. Default: 125 (ms)
 
 // ------------------------------------------------------------------------
