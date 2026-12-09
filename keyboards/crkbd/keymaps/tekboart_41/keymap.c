@@ -912,13 +912,14 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record,
 }
 
 // ######################################################
-// Cutomizing PERMISSIVE_HOLD behavior
+// Customizing PERMISSIVE_HOLD behavior (~ZMK's "balanaced" flavor)
 // ######################################################
 bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         // return true: the PERMISSIVE_HOLD is activated, and vice versa.
         // NOTE: Don't enable both HOLD_ON_OTHER_KEY_PRESS and PERMISSIVE_HOLD for the same key, as it will cause conflicts.
 
+        // Add thumb cluster keys as permissive_hold keys
         case LT_NUM:
         case LT_CSR:
         case LT_NAV:
@@ -935,28 +936,28 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
 }
 
 // ######################################################
-// Cutomizing HOLD_ON_OTHER_KEY_PRESS behavior
+// Customizing HOLD_ON_OTHER_KEY_PRESS behavior (~ZMK's "prefer-hold" flavor)
 // ######################################################
 // It's similar to ZMK's "hold-preferred" flavor.
-bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        // return true: the HOLD_ON_OTHER_KEY_PRESS is activated, and vice versa.
-        // NOTE: Don't enable both HOLD_ON_OTHER_KEY_PRESS and PERMISSIVE_HOLD for the same key, as it will cause conflicts.
+// bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
+//     switch (keycode) {
+//         // return true: the HOLD_ON_OTHER_KEY_PRESS is activated, and vice versa.
+//         // NOTE: Don't enable both HOLD_ON_OTHER_KEY_PRESS and PERMISSIVE_HOLD for the same key, as it will cause conflicts.
 
-        // Immediately select the hold action when another key is pressed.
-        // case LT_NUM:
-        // case LT_CSR:
-        // case LT_NAV:
-        // case LT_SYM:
-        // case LT_FN:
-        // case LT_MSE:
-        //     return true;
+//         // Immediately select the hold action when another key is pressed.
+//         case LT_NUM:
+//         case LT_CSR:
+//         case LT_NAV:
+//         case LT_SYM:
+//         case LT_FN:
+//         case LT_MSE:
+//             return true;
 
-        // Do not select the hold action when another key is pressed.
-        default:
-            return false;
-    }
-}
+//         // Do not select the hold action when another key is pressed.
+//         default:
+//             return false;
+//     }
+// }
 
 // ######################################################
 // Keymap Layout Configuration
