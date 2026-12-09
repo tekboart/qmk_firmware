@@ -835,35 +835,32 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 // NOTE: If you define both is_flow_tap_key() and get_flow_tap_term(), then the latter takes precedence.
 // NOTE: All the MT and LT keys which have an alphanum key as their tap are enabled by default, including HRM keys, hence no need to override.
 
-// bool is_flow_tap_key(uint16_t keycode) {
+bool is_flow_tap_key(uint16_t keycode) {
 
-//     // Disable Flow Tap on hotkeys (i.e., when Control or Alt is pressed), to avoid accidental taps when typing fast.
-//     if ((get_mods() & (MOD_MASK_CG | MOD_BIT_LALT)) != 0) {
-//         return false;
-//     }
+    // Disable Flow Tap on hotkeys (i.e., when Control or Alt is pressed), to avoid accidental taps when typing fast.
+    if ((get_mods() & (MOD_MASK_CG | MOD_BIT_LALT)) != 0) {
+        return false;
+    }
 
-//     // switch (get_tap_keycode(keycode)) {  // Filter by the tap key, as the MT/LT keycode might be changed in the future.
-//     switch (keycode) {  // Filter by the MT/LT keycode, as the tap keycode might be changed in the future.
+    switch (get_tap_keycode(keycode)) {
+        // ------------------------------------------------------
+        // Add the char keys in the base layer as Flow Tap keys, to avoid accidental holds when typing fast.
+        // ------------------------------------------------------
+        // NOTE: This already covers the HRM keys as well, as they are MT keys with alphanum tap keys.
 
-//         // Enable Flow Tap for Home Row Mod (HRM) keys, i.e., MT
-//         case HRW_LP :
-//         case HRW_LR :
-//         case HRW_LM :
-//         case HRW_LI :
-//         case HRW_LME:
-//         case HRW_RME:
-//         case HRW_RI :
-//         case HRW_RM :
-//         case HRW_RR :
-//         case HRW_RP :
-//             return true;
-
-//         default:
-//             // The Flow Tap is disabled by default for all other keys.
-//             return false;
-//     }
-
-// }
+        // NOTE: As the NAV layer is used for numbers, typing numbers when fast typing is hard with Space as Flow Tap
+        // which results in accidental Space+1st_row_chars instead of numbers.
+        // case KC_SPC:  // Comment if want to Disable Flow Tap for Space key.
+        case KC_A ... KC_Z:
+        case KC_DOT:
+        case KC_COMM:
+        case KC_SCLN:
+        case KC_SLSH:
+            return true;
+    }
+    // The Flow Tap is disabled by default for all other keys.
+    return false;
+}
 
 // ------------------------------------------------------
 // Set diff FLOW_TAP_TERM for different keys, to avoid accidental taps when typing fast.
