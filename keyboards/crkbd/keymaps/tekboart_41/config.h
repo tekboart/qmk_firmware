@@ -29,22 +29,22 @@
 // ------------------------------------------------------------------------
 #define PERMISSIVE_HOLD                  // (~ZMK's balanced) Triggers hold if you tap another key while holding it. Bad for Legato typing style, but CHORDAL_HOLD can reduce its impact.
 #define HOLD_ON_OTHER_KEY                // (~ZMK's hold-preferred) Compared to the "permissive hold" mode, this mode selects the hold action in more cases.
-/** #define SPECULATIVE_HOLD                 // Bad for accidental modifier activation */
-// #define IGNORE_MOD_TAP_INTERRUPT             // For rolling on mod-tap keys. It's now the default behavior, hence can comment this.
-#define TAPPING_TERM_PER_KEY                 // Allow different tapping terms for different keys, using get_tapping_term in keymap.c
-#define PERMISSIVE_HOLD_PER_KEY              // Allow different permissive hold behavior for different keys, using get_permissive_hold in keymap.c
-#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY      // Allow different hold-on-other-key behavior for different keys, using get_hold_on_other_key_press in keymap.c
+// #define SPECULATIVE_HOLD                 // Bad for accidental modifier activation
+// #define IGNORE_MOD_TAP_INTERRUPT         // For rolling on mod-tap keys. It's now the default behavior, hence can comment this.
+#define TAPPING_TERM_PER_KEY             // Allow different tapping terms for different keys, using get_tapping_term in keymap.c
+#define PERMISSIVE_HOLD_PER_KEY          // Allow different permissive hold behavior for different keys, using get_permissive_hold in keymap.c
+#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY  // Allow different hold-on-other-key behavior for different keys, using get_hold_on_other_key_press in keymap.c
 
 // ------------------------------------------------------------------------
 // Combinations Config
 // ------------------------------------------------------------------------
-// Combinations, or combos in short, are key combinations that usually include a modifier (e.g., Ctrl)
+// Combinations, or combos in short, are key combinations that usually include a modifier (e.g., Ctrl+C)
 
 // ........................................................................
 // Unilateral (same-sided) Combinations Config
 // ........................................................................
 // CHORDAL_HOLD is intended to be used with either PERMISSIVE_HOLD or HOLD_ON_OTHER_KEY on HRM keys.
-// #define CHORDAL_HOLD  // Constrains holds to opposite-hand combinations => bad for same-sided combinations (e.g., CTL+SHIFT+T).
+// #define CHORDAL_HOLD  // Constrains holds to opposite-hand combinations => bad for same-sided combinations (e.g., CTL+ALT+T for Terminal).
 
 // ........................................................................
 // Bilateral (opposite-sided) Combinations Config
