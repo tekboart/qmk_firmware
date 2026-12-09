@@ -770,7 +770,7 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         /** These keys are mostly used for tapping, as their layer is not used while typing fast, hence a longer tapping term (i.e., tap-preferred) */
         case LT_NUM:
         case LT_FN:
-            return THUMB_HOLDING_TIME;
+            return THUMB_TAP_TERM;
 
         /** The thumb key with Space as tap*/
         // Set a shorter tapping term for SPC to avoid accidental ENT taps when typing fast or accidentally resting finger on the key.
@@ -778,13 +778,13 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         // However, it's still good practice as it reinforces the habit of more intentional tap press--as a lower tap_term calls for faster tap-and-release of the key.
         // TODO: use `switch (get_tap_keycode(keycode))` for SPC, ENT, ESC, etc., to make it more robust, as the tap keycode might be changed in the future.
         case LT_NAV:
-            return SPACE_HOLDING_TIME;
+            return SPACE_TAP_TERM;
 
         /** The thumb key with Enter as tap*/
         // Set a shorter tapping term for ENT to avoid accidental ENT taps when typing fast or accidentally resting finger on the key.
         // TODO: use `switch (get_tap_keycode(keycode))` for SPC, ENT, ESC, etc., to make it more robust, as the tap keycode might be changed in the future.
         case LT_SYM:
-            return ENTER_HOLDING_TIME;
+            return ENTER_TAP_TERM;
 
         // ------------------------------------------------------
         // Home Row Mod (HRM) keys, i.e., MT
@@ -792,23 +792,23 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         // Index Finger HRMs
         case HRW_LI:
         case HRW_RI:
-            return INDEX_HOLDING_TIME;
+            return INDEX_TAP_TERM;
         // MEH HRMs (using Index Finger but slower to reach)
         case HRW_LME:
         case HRW_RME:
-            return MEH_HOLDING_TIME;
+            return MEH_TAP_TERM;
         // Middle Finger HRMs
         case HRW_LM:
         case HRW_RM:
-            return MIDDY_HOLDING_TIME;
+            return MIDDY_TAP_TERM;
         // Ring Finger HRMs
         case HRW_LR:
         case HRW_RR:
-            return RINGY_HOLDING_TIME;
+            return RINGY_TAP_TERM;
         // Pinky Finger HRMs
         case HRW_LP:
         case HRW_RP:
-            return PINKY_HOLDING_TIME;
+            return PINKY_TAP_TERM;
 
         // ------------------------------------------------------
         // Standard keys
@@ -883,23 +883,23 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record,
             // Index Finger HRMs
             case HRW_LI:
             case HRW_RI:
-                return INDEX_FLOW_DECAY;
+                return INDEX_FLOW_TAP_TERM;
             // MEH HRMs (using Index Finger but slower to reach)
             case HRW_LME:
             case HRW_RME:
-                return MEH_FLOW_DECAY;
+                return MEH_FLOW_TAP_TERM;
             // Middle Finger HRMs
             case HRW_LM:
             case HRW_RM:
-                return MIDDY_FLOW_DECAY;
+                return MIDDY_FLOW_TAP_TERM;
             // Ring Finger HRMs
             case HRW_LR:
             case HRW_RR:
-                return RINGY_FLOW_DECAY;
+                return RINGY_FLOW_TAP_TERM;
             // Pinky Finger HRMs
             case HRW_LP:
             case HRW_RP:
-                return PINKY_FLOW_DECAY;
+                return PINKY_FLOW_TAP_TERM;
 
             // The default behavior is to use FLOW_TAP_TERM iff both the current and previous keycodes are flow-tap keys.
             default:
@@ -924,23 +924,23 @@ uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
         // Index Finger HRMs
         case HRW_LI:
         case HRW_RI:
-            return INDEX_REPEAT_DECAY;
+            return INDEX_QUICK_TAP_TERM;
         // MEH HRMs (using Index Finger but slower to reach)
         case HRW_LME:
         case HRW_RME:
-            return MEH_REPEAT_DECAY;
+            return MEH_QUICK_TAP_TERM;
         // Middle Finger HRMs
         case HRW_LM:
         case HRW_RM:
-            return MIDDY_REPEAT_DECAY;
+            return MIDDY_QUICK_TAP_TERM;
         // Ring Finger HRMs
         case HRW_LR:
         case HRW_RR:
-            return RINGY_REPEAT_DECAY;
+            return RINGY_QUICK_TAP_TERM;
         // Pinky Finger HRMs
         case HRW_LP:
         case HRW_RP:
-            return PINKY_REPEAT_DECAY;
+            return PINKY_QUICK_TAP_TERM;
 
         default:
             return QUICK_TAP_TERM;

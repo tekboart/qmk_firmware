@@ -34,48 +34,47 @@
 // ------------------------------------------------------------------------
 // Custom Tapping Terms
 // ------------------------------------------------------------------------
-#define HRM_TAPPING_TERM  (TAPPING_TERM)  // Home Row Mods (HRM) keys tapping TERM
 
 // Home Row Mods (HRM)
-#define HOMEY_HOLDING_TIME (TAPPING_TERM + 90)  // HRM keys tapping TERM
-#define HOMEY_FLOW_DECAY   (FLOW_TAP_TERM)      // Defines how long to wait until you can use HRM keys again.
-#define HOMEY_REPEAT_DECAY (QUICK_TAP_TERM)     // Time after a tap, during which holding the same key results in auto-repeat.
+#define HRM_TAP_TERM          (TAPPING_TERM + 90)  // HRM keys tapping TERM
+#define HRM_FLOW_TAP_TERM     (FLOW_TAP_TERM)      // Defines how long to wait until you can use HRM keys again.
+#define HRM_QUICK_TAP_TERM    (QUICK_TAP_TERM)     // Time after a tap, during which holding the same key results in auto-repeat.
 // INDEX Finger
-#define INDEX_HOLDING_TIME (TAPPING_TERM + 30)
-#define INDEX_FLOW_DECAY   HOMEY_FLOW_DECAY
-#define INDEX_REPEAT_DECAY HOMEY_REPEAT_DECAY
+#define INDEX_TAP_TERM        (TAPPING_TERM + 30)
+#define INDEX_FLOW_TAP_TERM   (HRM_FLOW_TAP_TERM)
+#define INDEX_QUICK_TAP_TERM  (HRM_QUICK_TAP_TERM)
 // MEH Finger (Using Index Finger)
-#define MEH_HOLDING_TIME (TAPPING_TERM + 45)
-#define MEH_FLOW_DECAY   HOMEY_FLOW_DECAY
-#define MEH_REPEAT_DECAY HOMEY_REPEAT_DECAY
+#define MEH_TAP_TERM          (TAPPING_TERM + 45)
+#define MEH_FLOW_TAP_TERM     (HRM_FLOW_TAP_TERM)
+#define MEH_QUICK_TAP_TERM    (HRM_QUICK_TAP_TERM)
 // MIDDLE Finger
-#define MIDDY_HOLDING_TIME (TAPPING_TERM + 60)
-#define MIDDY_FLOW_DECAY HOMEY_FLOW_DECAY
-#define MIDDY_REPEAT_DECAY HOMEY_REPEAT_DECAY
+#define MIDDY_TAP_TERM        (TAPPING_TERM + 60)
+#define MIDDY_FLOW_TAP_TERM   (HRM_FLOW_TAP_TERM)
+#define MIDDY_QUICK_TAP_TERM  (HRM_QUICK_TAP_TERM)
 // RING Finger
-#define RINGY_HOLDING_TIME (TAPPING_TERM + 90)
-#define RINGY_FLOW_DECAY HOMEY_FLOW_DECAY
-#define RINGY_REPEAT_DECAY HOMEY_REPEAT_DECAY
+#define RINGY_TAP_TERM        (TAPPING_TERM + 90)
+#define RINGY_FLOW_TAP_TERM   (HRM_FLOW_TAP_TERM)
+#define RINGY_QUICK_TAP_TERM  (HRM_QUICK_TAP_TERM)
 // PINKY Finger
-#define PINKY_HOLDING_TIME (TAPPING_TERM + 120)
-#define PINKY_FLOW_DECAY HOMEY_FLOW_DECAY
-#define PINKY_REPEAT_DECAY HOMEY_REPEAT_DECAY
+#define PINKY_TAP_TERM        (TAPPING_TERM + 120)
+#define PINKY_FLOW_TAP_TERM   (HRM_FLOW_TAP_TERM)
+#define PINKY_QUICK_TAP_TERM  (HRM_QUICK_TAP_TERM)
 // THUMB KEYs
-#define THUMB_HOLDING_TIME (TAPPING_TERM + 50)  // THUMB keys tapping TERM
-#define THUMB_FLOW_DECAY TAPPING_TERM           // Defines how long to wait until you can use THUMB keys again.
-#define THUMB_REPEAT_DECAY (QUICK_TAP_TERM)     // Time after a tap, during which holding the same key results in auto-repeat.
+#define THUMB_TAP_TERM        (TAPPING_TERM + 50)  // THUMB keys tapping TERM
+#define THUMB_FLOW_TAP_TERM   (TAPPING_TERM)           // Defines how long to wait until you can use THUMB keys again.
+#define THUMB_QUICK_TAP_TERM  (QUICK_TAP_TERM)     // Time after a tap, during which holding the same key results in auto-repeat.
 // SPACE thumb key
-#define SPACE_HOLDING_TIME (THUMB_HOLDING_TIME - 10)
-#define SPACE_FLOW_DECAY THUMB_FLOW_DECAY
-#define SPACE_REPEAT_DECAY THUMB_REPEAT_DECAY
+#define SPACE_TAP_TERM        (THUMB_TAP_TERM - 10)
+#define SPACE_FLOW_TAP_TERM   (THUMB_FLOW_TAP_TERM)
+#define SPACE_QUICK_TAP_TERM  (THUMB_QUICK_TAP_TERM)
 // ENTER thumb key
-#define ENTER_HOLDING_TIME (THUMB_HOLDING_TIME - 25)
-#define ENTER_FLOW_DECAY THUMB_FLOW_DECAY
-#define ENTER_REPEAT_DECAY THUMB_REPEAT_DECAY
+#define ENTER_TAP_TERM        (THUMB_TAP_TERM - 25)
+#define ENTER_FLOW_TAP_TERM   (THUMB_FLOW_TAP_TERM)
+#define ENTER_QUICK_TAP_TERM  (THUMB_QUICK_TAP_TERM)
 // ESC thumb key
-#define ESC_HOLDING_TIME THUMB_HOLDING_TIME
-#define ESC_FLOW_DECAY THUMB_FLOW_DECAY
-#define ESC_REPEAT_DECAY THUMB_REPEAT_DECAY
+#define ESC_TAP_TERM          (THUMB_TAP_TERM)
+#define ESC_FLOW_TAP_TERM     (THUMB_FLOW_TAP_TERM)
+#define ESC_QUICK_TAP_TERM    (THUMB_QUICK_TAP_TERM)
 
 // ------------------------------------------------------------------------
 // Combinations Config
