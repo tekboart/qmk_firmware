@@ -139,16 +139,14 @@ void keyboard_post_init_user(void) {
 #define TG_GAME  TG(_GAMING)
 // -- Thumb Layers --
 // Symbol Layer
-#define LT_SYM      LT(_SYMBOL, KC_ENT)
-#define TT_SYM      TT(_SYMBOL)
-#define TG_SYM      TG(_SYMBOL)
-#define LT_SYM_NAV  LT(_SYMBOL, SM_BSLS)
+#define LT_SYM  LT(_SYMBOL, KC_ENT)
+#define TT_SYM  TT(_SYMBOL)
+#define TG_SYM  TG(_SYMBOL)
 // Navigation Layer
-#define LT_NAV      LT(_NAVIGATE, KC_SPC)
-#define MO_NAV      MO(_NAVIGATE)
-#define TT_NAV      TT(_NAVIGATE)
-#define TG_NAV      TG(_NAVIGATE)
-#define LT_NAV_SYM  LT(_NAVIGATE, KC_NO)  // Use KC_NO in handle the tap keycode in the intercept section
+#define LT_NAV   LT(_NAVIGATE, KC_SPC)
+#define MO_NAV   MO(_NAVIGATE)
+#define TT_NAV   TT(_NAVIGATE)
+#define TG_NAV   TG(_NAVIGATE)
 // Number Layer
 #define LT_NUM   LT(_NUMBER, KC_TAB)
 #define TT_NUM   TT(_NUMBER)
@@ -684,23 +682,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         // Tap Dance
         // #######################################################
 
-
-        // #######################################################
-        // Intercepts
-        // #######################################################
-
-        // -------------------------------------------------------
-        // Handle @ in LT(), as LT() cannot handle 16-bit keycodes (i.e., S(KC_2))
-        // -------------------------------------------------------
-        case LT_NAV_SYM:
-            if (record->tap.count) {
-                if (record->event.pressed) {
-                    tap_code16(S(KC_2)); // Send @ on a US layout
-                }
-                return false; // Consume both tap press and release
-            }
-            break; // Let QMK handle the layer hold normally
-
     }
     return true;
 }
@@ -786,25 +767,24 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         // Moreover, Tap keys such as ENT, ESC or SPACE are dangerous to accidentally trigger when typing fast, hence a smaller tapping term.
 
         /** General thumb keys */
-        /** These keys are mostly used for tapping, as their layer is not used while typing fast, hence a longer tapping term (i.e., tap preferred) */
-        // FIXME: I think by adding thumb keys to PERSMIISIVE_HOLD or HOLD_ON_OTHER_KEY_PRESS, we would not need to lowe tapping term to prefer hold over tap.
+        /** These keys are mostly used for tapping, as their layer is not used while typing fast, hence a longer tapping term (i.e., tap-preferred) */
         case LT_NUM:
         case LT_FN:
-        case LT_SYM_NAV:
-        case LT_NAV_SYM:
-            return (TAPPING_TERM + 50);
+            return THUMB_HOLDING_TIME;
 
         /** The thumb key with Space as tap*/
         // Set a shorter tapping term for SPC to avoid accidental ENT taps when typing fast or accidentally resting finger on the key.
         // NOTE: [ME] By adding thumb keys to PERSMIISIVE_HOLD or HOLD_ON_OTHER_KEY_PRESS, there is less need to lowe tap_term to avoid accidental tap.
         // However, it's still good practice as it reinforces the habit of more intentional tap press--as a lower tap_term calls for faster tap-and-release of the key.
+        // TODO: use `switch (get_tap_keycode(keycode))` for SPC, ENT, ESC, etc., to make it more robust, as the tap keycode might be changed in the future.
         case LT_NAV:
-            return TAPPING_TERM - 10;
+            return SPACE_HOLDING_TIME;
 
         /** The thumb key with Enter as tap*/
         // Set a shorter tapping term for ENT to avoid accidental ENT taps when typing fast or accidentally resting finger on the key.
+        // TODO: use `switch (get_tap_keycode(keycode))` for SPC, ENT, ESC, etc., to make it more robust, as the tap keycode might be changed in the future.
         case LT_SYM:
-            return TAPPING_TERM - 25;
+            return ENTER_HOLDING_TIME;
 
         // ------------------------------------------------------
         // Home Row Mod (HRM) keys, i.e., MT
@@ -812,23 +792,23 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
         // Index Finger HRMs
         case HRW_LI:
         case HRW_RI:
-            return TAPPING_TERM + 30;
+            return INDEX_HOLDING_TIME;
         // MEH HRMs (using Index Finger but slower to reach)
         case HRW_LME:
         case HRW_RME:
-            return TAPPING_TERM + 45;
+            return MEH_HOLDING_TIME;
         // Middle Finger HRMs
         case HRW_LM:
         case HRW_RM:
-            return TAPPING_TERM + 60;
+            return MIDDY_HOLDING_TIME;
         // Ring Finger HRMs
         case HRW_LR:
         case HRW_RR:
-            return TAPPING_TERM + 90;
+            return RINGY_HOLDING_TIME;
         // Pinky Finger HRMs
         case HRW_LP:
         case HRW_RP:
-            return TAPPING_TERM + 120;
+            return PINKY_HOLDING_TIME;
 
         // ------------------------------------------------------
         // Standard keys
@@ -932,16 +912,14 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
         case LT_NUM:
         case LT_CSR:
         case LT_NAV:
-        case LT_NAV_SYM:
         case LT_SYM:
-        case LT_SYM_NAV:
         case LT_FN:
         case LT_MSE:
-            // Immediately select the hold action when another key is tapped immediately.
+            // Immediately select the hold action when another key is tapped.
             return true;
 
         default:
-            // Do not select the hold action when another key is tapped immediately.
+            // Do not select the hold action when another key is tapped.
             return false;
     }
 }
@@ -1020,21 +998,21 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_M,     KC_TAB,   KC_Q,     KC_W,     KC_E,     KC_R,     XXXXXXX,  XXXXXXX,  _______,  _______,  KC_UP,    _______,  _______,  _______,
     KC_I,     KC_LSFT,  KC_A,     KC_S,     KC_D,     KC_F,     _______,  _______,  _______,  KC_LEFT,  KC_DOWN,  KC_RGHT,  _______,  _______,
     KC_G,     KC_LCTL,  KC_Z,     KC_X,     KC_C,     KC_V,                         _______,  _______,  _______,  _______,  _______,  _______,
-                                  KC_LGUI,  KC_LALT,  _______,                      _______,  _______,  _______
+                                  XXXXXXX,  XXXXXXX,  KC_SPC,                       KC_ENT,   KC_ESC,   XXXXXXX
 ),
 
 [_SYMBOL] = LAYOUT_split_3x6_3_ex2(
     SM_EXCL,  KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     XXXXXXX,  XXXXXXX,  KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     XXXXXXX,
     SM_HASH,  SM_CRET,  SM_EQL,   SM_UNDS,  SM_DLR,   SM_ASTR,  _______,  _______,  XXXXXXX,  KC_RSFT,  KC_RCTL,  KC_RALT,  KC_RGUI,  MC_TICK,
     SM_AMPS,  SM_LT,    SM_PIPE,  SM_MINS,  SM_GT,    SM_PLUS,                      KC_TAB,   KC_SPC,   KC_ENT,   KC_BSPC,  KC_DEL,   XXXXXXX,
-                                  _______,  SM_PERC,  LT_NAV_SYM,                   _______,  _______,  _______
+                                  _______,  SM_PERC,  SM_ADS,                       _______,  _______,  _______
 ),
 
 [_NAVIGATE] = LAYOUT_split_3x6_3_ex2(
-    XXXXXXX,  KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     XXXXXXX,  XXXXXXX,  KC_6,        KC_7,     KC_8,     KC_9,     KC_0,     XXXXXXX,
-    DEL_NORM, KC_LGUI,  KC_LALT,  KC_LCTL,  KC_LSFT,  SEL_WRD,  _______,  _______,  _HOME,       KC_LEFT,  KC_DOWN,  KC_UP,    KC_RGHT,  _END,
-    XXXXXXX,  _UNDO,    _CUT,     _COPY,   _PASTE,    SEL_LNE,                      SM_LBRC,     SM_LCBR,  SM_LPRN,  SM_RPRN,  SM_RCBR,  SM_RBRC,
-                                  _______,  _______,  _______,                      LT_SYM_NAV,  SM_TICK,  _______
+    XXXXXXX,  KC_1,     KC_2,     KC_3,     KC_4,     KC_5,     XXXXXXX,  XXXXXXX,  KC_6,     KC_7,     KC_8,     KC_9,     KC_0,     XXXXXXX,
+    DEL_NORM, KC_LGUI,  KC_LALT,  KC_LCTL,  KC_LSFT,  SEL_WRD,  _______,  _______,  _HOME,    KC_LEFT,  KC_DOWN,  KC_UP,    KC_RGHT,  _END,
+    XXXXXXX,  _UNDO,    _CUT,     _COPY,   _PASTE,    SEL_LNE,                      SM_LBRC,  SM_LCBR,  SM_LPRN,  SM_RPRN,  SM_RCBR,  SM_RBRC,
+                                  _______,  _______,  _______,                      SM_BSLS,  SM_TICK,  _______
 ),
 
 [_NUMBER] = LAYOUT_split_3x6_3_ex2(
@@ -1068,7 +1046,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 [_MAGIC] = LAYOUT_split_3x6_3_ex2(
     UG_TOGG,  BT_PRF1,  BT_PRF2,  BT_PRF3,  OU_2P4G,  OU_USB,   XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
     QK_BOOT,  UG_HUEU,  UG_VALU,  UG_SATU,  XXXXXXX,  TG_GAME,  _______,  _______,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,  QK_BOOT,
-    XXXXXXX,  UG_HUED,  UG_VALD,  UG_SATD,  XXXXXXX,  XXXXXXX,                      DF_BASE,  CG_TOGG,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
+    XXXXXXX,  UG_HUED,  UG_VALD,  UG_SATD,  XXXXXXX,  XXXXXXX,                      XXXXXXX,  CG_TOGG,  XXXXXXX,  XXXXXXX,  XXXXXXX,  XXXXXXX,
                                   TG_CSR,   TG_NUM,   TG_NAV,                       TG_SYM,   TG_FN,    TG_MSE
 ),
 
